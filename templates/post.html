@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ post.title }} - Blog Site</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <div class="container">
+            <h1><a href="/">Blog Site</a></h1>
+            <a href="/create" class="btn btn-primary">+ Yangi Post</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article class="post-full">
+            <header class="post-header">
+                <h1>{{ post.title }}</h1>
+                <div class="meta">
+                    <span>👤 {{ post.author }}</span>
+                    <span>📅 {{ post.created_at.strftime('%d.%m.%Y %H:%M') }}</span>
+                </div>
+                <div class="post-actions">
+                    <a href="/edit/{{ post.id }}" class="btn btn-primary">Tahrirlash</a>
+                    <form action="/delete/{{ post.id }}" method="post" class="inline-form"
+                        onsubmit="return confirm('Haqiqatan ham o`chirmoqchimisiz?')">
+                        <button type="submit" class="btn btn-danger">O'chirish</button>
+                    </form>
+                </div>
+            </header>
+
+            <div class="post-content">
+                {{ post.content }}
+            </div>
+
+            <a href="/" class="btn btn-secondary" style="margin-top: 2rem;">← Orqaga</a>
+        </article>
+    </div>
+</body>
+
+</html>

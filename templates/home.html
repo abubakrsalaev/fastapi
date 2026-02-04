@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Sitesi - Asosiy Sahifa</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <h1><a href="/">Blog Site</a></h1>
+            <a href="/create" class="btn btn-primary">+ Yangi Post</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Barcha Postlar</h2>
+        
+        {% if posts %}
+            {% for post in posts %}
+                <article class="post-card">
+                    <h2><a href="/post/{{ post.id }}">{{ post.title }}</a></h2>
+                    <div class="meta">
+                        <span>👤 {{ post.author }}</span>
+                        <span>📅 {{ post.created_at.strftime('%d.%m.%Y %H:%M') }}</span>
+                    </div>
+                    <p class="excerpt">
+                        {{ post.content[:200] }}{% if post.content|length > 200 %}...{% endif %}
+                    </p>
+                    <div class="post-actions">
+                        <a href="/post/{{ post.id }}" class="btn btn-secondary btn-sm">O'qish →</a>
+                        <a href="/edit/{{ post.id }}" class="btn btn-primary btn-sm">Tahrirlash</a>
+                        <form action="/delete/{{ post.id }}" method="post" class="inline-form" onsubmit="return confirm('Haqiqatan ham o`chirmoqchimisiz?')">
+                            <button type="submit" class="btn btn-danger btn-sm">O'chirish</button>
+                        </form>
+                    </div>
+                </article>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <p>Hali postlar yo'q.</p>
+                <a href="/create" class="btn btn-primary">Birinchi postni yarating!</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
